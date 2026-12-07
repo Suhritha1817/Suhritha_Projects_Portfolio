@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="/static/styles.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-50 flex items-center justify-center h-screen">
+    <div class="w-full max-w-sm bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-bold mb-4">Sign in</h2>
+      <input id="email" class="w-full border p-2 mb-2" placeholder="Email" />
+      <input id="password" type="password" class="w-full border p-2 mb-4" placeholder="Password" />
+      <button id="login" class="w-full bg-indigo-600 text-white p-2 rounded">Sign in</button>
+      <div id="msg" class="mt-2 text-sm text-red-600"></div>
+    </div>
+
+    <script>
+    document.getElementById('login').addEventListener('click', async ()=>{
+      const email=document.getElementById('email').value;
+      const password=document.getElementById('password').value;
+      const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+      if(res.ok){ const d=await res.json(); localStorage.setItem('token', d.token); window.location='/dashboard'; }
+      else{ document.getElementById('msg').innerText='Invalid credentials' }
+    })
+    </script>
+  </body>
+</html>

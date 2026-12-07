@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SupplySync - Multi-Module Operations Center</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    /* Custom scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 w-screen h-screen overflow-hidden select-none">
+
+  <!-- ================================================================= -->
+  <!-- ================= VIEW 0: AUTHENTICATION PORTAL ================= -->
+  <!-- ================================================================= -->
+  <div id="view-login" class="fixed inset-0 w-full h-full flex z-50 bg-white transition-all duration-500 ease-in-out">
+    
+    <!-- LEFT SIDEBAR: BRANDING & SYSTEM METRICS -->
+    <div class="hidden lg:flex w-[42%] bg-gradient-to-b from-[#0B132B] via-[#0F1E43] to-[#1D4ED8] p-12 flex-col justify-between relative overflow-hidden shrink-0">
+      <!-- Ambient Graphic Glow Elements -->
+      <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-20 right-0 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl"></div>
+      
+      <!-- Brand Header -->
+      <div class="flex items-center gap-3 relative z-10">
+        <div class="bg-white/10 backdrop-blur-md text-white p-2.5 rounded-xl border border-white/10 shadow-lg">
+          <i data-lucide="boxes" class="w-6 h-6 text-blue-400"></i>
+        </div>
+        <div>
+          <h1 class="text-white font-bold text-lg tracking-wide">SupplySync</h1>
+          <p class="text-[10px] text-blue-300 font-bold tracking-widest uppercase">AI-Powered Supply Chain</p>
+        </div>
+      </div>
+
+      <!-- Hero Marketing Copy Block -->
+      <div class="my-auto max-w-md relative z-10 space-y-4">
+        <h2 class="text-white font-bold text-4xl leading-[1.15] tracking-tight">
+          Intelligent Inventory.<br>Seamless Operations.
+        </h2>
+        <p class="text-slate-300/90 text-sm leading-relaxed font-light">
+          Powered by AI-driven forecasting, real-time order tracking, and enterprise-grade analytics built for modern supply chains.
+        </p>
+        
+        <!-- Live System Performance Statistics Grid -->
+        <div class="grid grid-cols-2 gap-4 pt-6">
+          <div class="bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm p-4 rounded-xl">
+            <p class="text-white text-xl font-bold tracking-tight">48,200+</p>
+            <p class="text-slate-400 text-xs font-medium mt-0.5">Products Managed</p>
+          </div>
+          <div class="bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm p-4 rounded-xl">
+            <p class="text-white text-xl font-bold tracking-tight">1.2M+</p>
+            <p class="text-slate-400 text-xs font-medium mt-0.5">Orders Delivered</p>
+          </div>
+          <div class="bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm p-4 rounded-xl">
+            <p class="text-white text-xl font-bold tracking-tight">34</p>
+            <p class="text-slate-400 text-xs font-medium mt-0.5">Warehouses</p>
+          </div>
+          <div class="bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm p-4 rounded-xl">
+            <p class="text-white text-xl font-bold tracking-tight">99.98%</p>
+            <p class="text-slate-400 text-xs font-medium mt-0.5">Uptime SLA</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Branding Info -->
+      <p class="text-slate-400/60 text-[11px] font-medium relative z-10">
+        &copy; 2025 SupplySync &middot; Redington Technology Distribution &middot; All rights reserved
+      </p>
+    </div>
+
+    <!-- RIGHT SIDEBAR: AUTHENTICATION FORM CONSOLE -->
+    <div class="flex-1 flex flex-col justify-between p-8 sm:p-12 md:p-20 bg-white">
+      <div class="w-full max-w-md mx-auto my-auto space-y-8">
+        <!-- Form Header Meta -->
+        <div class="space-y-2">
+          <h3 class="text-2xl font-bold text-slate-900 tracking-tight">Welcome back</h3>
+          <p class="text-sm text-slate-400 font-medium">Sign in to access your SupplySync dashboard</p>
+        </div>
+
+        <!-- Tab Switch Control Layout Bar -->
+        <div class="bg-slate-100 p-1 rounded-xl flex w-full">
+          <button id="tab-employee" onclick="toggleAuthTab('employee')" class="flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-blue-600"></i> Employee Login
+          </button>
+          <button id="tab-admin" onclick="toggleAuthTab('admin')" class="flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i> Admin Login
+          </button>
+        </div>
+
+        <!-- Core Login Input Fieldset -->
+        <form id="login-form" class="space-y-5" onsubmit="handleAuthentication(event)">
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">Email Address</label>
+            <div class="relative">
+              <input type="email" required value="employee@redington.com" placeholder="employee@redington.com" class="w-full bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 rounded-xl px-4 py-3 text-sm font-medium transition outline-none text-slate-800">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-bold text-slate-600 uppercase tracking-wider">Password</label>
+              <a href="#" class="text-xs font-semibold text-blue-600 hover:text-blue-800 transition">Forgot password?</a>
+            </div>
+            <div class="relative">
+              <input type="password" required value="••••••••" class="w-full bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 rounded-xl px-4 py-3 text-sm font-medium transition outline-none text-slate-800 tracking-widest">
+              <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3.5 rounded-xl transition shadow-lg shadow-blue-600/20 active:scale-[0.99] flex items-center justify-center gap-2">
+            Sign in as Employee
+          </button>
+        </form>
+
+        <!-- Compliance / Legal Footer Notices -->
+        <div class="pt-6 border-t border-slate-100 text-center space-y-1.5">
+          <p class="text-[11px] text-slate-400 font-medium">Enterprise access only &bull; Unauthorized use is prohibited</p>
+          <p class="text-[11px] text-slate-400 font-medium">Need help? Contact <a href="mailto:it-support@redington.com" class="text-blue-600 font-semibold hover:underline">it-support@redington.com</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- ================= CORE APPLICATION WORKSPACE ==================== -->
+  <!-- ================================================================= -->
+  <div id="main-application" class="w-full h-screen flex overflow-hidden opacity-0 scale-100 transition-all duration-700">
+    
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="w-64 bg-[#0B132B] text-slate-400 flex flex-col justify-between shrink-0 z-20">
+      <div>
+        <!-- Brand Logo Header -->
+        <div class="p-5 flex items-center gap-3 border-b border-slate-800">
+          <div class="bg-blue-600 text-white p-2 rounded-lg">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-white font-bold text-base tracking-wide">SupplySync</h1>
+            <p class="text-[10px] text-slate-500 font-bold tracking-wider uppercase">AI SUPPLY CHAIN</p>
+          </div>
+        </div>
+
+        <!-- Interactive Navigation Links -->
+        <nav class="p-3 space-y-1" id="sidebar-nav">
+          <button onclick="switchView('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white shadow-md shadow-blue-900/20 active-nav">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+          </button>
+          <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition text-left">
+            <i data-lucide="users" class="w-4 h-4"></i> Suppliers
+          </button>
+          <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition text-left">
+            <i data-lucide="boxes" class="w-4 h-4"></i> Inventory
+          </button>
+          <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition text-left">
+            <i data-lucide="truck" class="w-4 h-4"></i> Logistics
+          </button>
+          <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition text-left">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics
+          </button>
+          <button onclick="switchView('ai-intelligence')" id="nav-ai-intelligence" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition text-left">
+            <div class="flex items-center gap-3">
+              <i data-lucide="bot" class="w-4 h-4"></i> AI Intelligence
+            </div>
+            <span class="bg-slate-800 text-slate-400 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">AI</span>
+          </button>
+          <button onclick="switchView('warehouse-ai')" id="nav-warehouse-ai" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition text-left">
+            <i data-lucide="warehouse" class="w-4 h-4"></i> Warehouse AI
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Context Controls -->
+      <div class="p-3 border-t border-slate-800 space-y-1 text-sm">
+        <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-left">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Collapse
+        </button>
+        <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition text-left">
+          <i data-lucide="settings" class="w-4 h-4"></i> Settings
+        </button>
+        <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-red-950/40 hover:text-red-400 transition text-left">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN WINDOW CONTAINER ================= -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+      
+      <!-- Dynamic Top Header Bar -->
+      <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-8 shrink-0 z-10">
+        <div>
+          <h2 id="header-title" class="text-lg font-bold text-slate-900">Supply Chain Dashboard</h2>
+          <p id="header-desc" class="text-xs text-slate-500">Global operations overview - Real-time data</p>
+        </div>
+        
+        <!-- Identity & Tools Block -->
+        <div class="flex items-center gap-4">
+          <div class="relative w-64">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" placeholder="Search..." class="w-full bg-slate-50 border border-slate-200 pl-9 pr-4 py-1.5 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+          </div>
+          <button class="p-2 text-slate-400 hover:text-slate-600 bg-slate-50 border border-slate-200 rounded-full relative">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <div class="flex items-center gap-3 pl-2 border-l border-slate-200">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-semibold text-xs">AK</div>
+            <div class="hidden md:block text-left">
+              <p class="text-xs font-semibold text-slate-800 leading-tight">Arun Kumar</p>
+              <p class="text-[10px] text-slate-500 font-medium">Supply Chain Mgr</p>
+            </div>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= VIEW 1: CORE DASHBOARD ================= -->
+      <main id="view-dashboard" class="view-panel flex-1 p-6 space-y-6 overflow-y-auto">
+        <!-- KPI Cards Row Layout -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="bg-blue-50 text-blue-600 p-2.5 rounded-xl"><i data-lucide="box" class="w-5 h-5"></i></div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i> 12.4%</span>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-slate-950 tracking-tight">3,640</p>
+              <p class="text-xs font-medium text-slate-400 mt-0.5">Total Orders (MTD)</p>
+              <p class="text-[10px] text-slate-400 mt-1">vs 3,240 last month</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="bg-cyan-50 text-cyan-600 p-2.5 rounded-xl"><i data-lucide="truck" class="w-5 h-5"></i></div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i> 8.2%</span>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-slate-950 tracking-tight">847</p>
+              <p class="text-xs font-medium text-slate-400 mt-0.5">Active Shipments</p>
+              <p class="text-[10px] text-slate-400 mt-1">142 arriving today</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="bg-emerald-50 text-emerald-600 p-2.5 rounded-xl"><i data-lucide="dollar-sign" class="w-5 h-5"></i></div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i> 6.8%</span>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-slate-950 tracking-tight">$84.6M</p>
+              <p class="text-xs font-medium text-slate-400 mt-0.5">Revenue (MTD)</p>
+              <p class="text-[10px] text-slate-400 mt-1">Target: $90M</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div class="flex justify-between items-start">
+              <div class="bg-amber-50 text-amber-600 p-2.5 rounded-xl"><i data-lucide="users" class="w-5 h-5"></i></div>
+              <span class="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded flex items-center gap-1"><i data-lucide="trending-down" class="w-3 h-3"></i> 2.1%</span>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-slate-950 tracking-tight">2,418</p>
+              <p class="text-xs font-medium text-slate-400 mt-0.5">Active Suppliers</p>
+              <p class="text-[10px] text-slate-400 mt-1">48 new this month</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grid Panel Split Section Layout -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Revenue Trends Wave Curve Chart Block -->
+          <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm lg:col-span-2 flex flex-col justify-between">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h3 class="font-bold text-slate-900 text-sm">Revenue Overview</h3>
+                <p class="text-xs text-slate-400">Monthly revenue trends - FY 2024</p>
+              </div>
+              <button class="flex items-center gap-1.5 border border-slate-200 text-slate-500 hover:text-slate-800 text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Refresh
+              </button>
+            </div>
+            <div class="relative w-full h-56 mt-auto">
+              <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[10px] text-slate-400 font-medium w-10">
+                <span>$100M</span><span>$75M</span><span>$50M</span><span>$25M</span><span>$0M</span>
+              </div>
+              <svg class="absolute inset-0 w-full h-full pl-10 pb-6" viewBox="0 0 600 200" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="600" y2="0" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="0" y1="50" x2="600" y2="50" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="0" y1="100" x2="600" y2="100" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="0" y1="150" x2="600" y2="150" stroke="#f1f5f9" stroke-width="1" />
+                <defs>
+                  <linearGradient id="dashGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15" />
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <path d="M 0 150 C 50 160, 70 140, 110 135 C 150 130, 170 145, 210 130 C 250 115, 270 130, 310 120 C 350 110, 370 125, 410 100 C 450 75, 480 115, 520 90 C 560 65, 580 80, 600 70 L 600 200 L 0 200 Z" fill="url(#dashGrad)" />
+                <path d="M 0 150 C 50 160, 70 140, 110 135 C 150 130, 170 145, 210 130 C 250 115, 270 130, 310 120 C 350 110, 370 125, 410 100 C 450 75, 480 115, 520 90 C 560 65, 580 80, 600 70" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+              <div class="absolute bottom-0 left-10 right-0 flex justify-between text-[10px] text-slate-400 font-medium px-1">
+                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Progress Stack Block Layout -->
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Delivery Performance</h3>
+              <p class="text-xs text-slate-400 mb-4">Last 30 days</p>
+              <div class="space-y-3">
+                <div class="space-y-0.5">
+                  <div class="flex justify-between text-xs font-semibold">
+                    <span class="text-slate-500">On Time</span><span class="text-slate-900">87%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-emerald-500 h-full" style="width: 87%"></div>
+                  </div>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="flex justify-between text-xs font-semibold">
+                    <span class="text-slate-500">Delayed</span><span class="text-slate-900">9%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-amber-500 h-full" style="width: 9%"></div>
+                  </div>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="flex justify-between text-xs font-semibold">
+                    <span class="text-slate-500">Failed</span><span class="text-slate-900">4%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-rose-500 h-full" style="width: 4%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Mini Column Bar Graph Element UI Container -->
+            <div class="flex items-end justify-between pt-4 h-16 w-full border-t border-slate-50 mt-4">
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-3.5 bg-amber-400 rounded-sm h-8"></div><span class="text-[9px] text-slate-400 font-medium">W1</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-3.5 bg-amber-400 rounded-sm h-11"></div><span class="text-[9px] text-slate-400 font-medium">W2</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-3.5 bg-amber-400 rounded-sm h-14"></div><span class="text-[9px] text-slate-400 font-medium">W3</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-3.5 bg-amber-400 rounded-sm h-12"></div><span class="text-[9px] text-slate-400 font-medium">W4</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-3.5 bg-amber-400 rounded-sm h-10"></div><span class="text-[9px] text-slate-400 font-medium">W5</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 flex-1">
+                <div class="w-3.5 bg-amber-400 rounded-sm h-9"></div><span class="text-[9px] text-slate-400 font-medium">W6</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Split Row Section Area Layout Framework -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- ================= RECENT ORDERS DATA TABLE ================= -->
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm lg:col-span-2 overflow-hidden flex flex-col">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-white">
+              <h3 class="font-bold text-slate-900 text-sm">Recent Orders</h3>
+              <button class="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-0.5 transition">
+                View all <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50/70 border-b border-slate-100 text-slate-400 font-semibold uppercase tracking-wider">
+                    <th class="py-3 px-5">Order ID</th>
+                    <th class="py-3 px-5">Supplier</th>
+                    <th class="py-3 px-5">Value</th>
+                    <th class="py-3 px-5">Status</th>
+                    <th class="py-3 px-5">Priority</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+                  <tr class="hover:bg-slate-50/50 transition">
+                    <td class="py-3.5 px-5 text-blue-600 font-semibold">ORD-48291</td>
+                    <td class="py-3.5 px-5 text-slate-500">Samsung Electronics</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">$142,800</td>
+                    <td class="py-3.5 px-5"><span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-bold">In Transit</span></td>
+                    <td class="py-3.5 px-5 text-rose-600 font-semibold">High</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/50 transition">
+                    <td class="py-3.5 px-5 text-blue-600 font-semibold">ORD-48290</td>
+                    <td class="py-3.5 px-5 text-slate-500">Intel Corporation</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">$89,400</td>
+                    <td class="py-3.5 px-5"><span class="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded text-[10px] font-bold">Delivered</span></td>
+                    <td class="py-3.5 px-5 text-slate-500">Normal</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/50 transition">
+                    <td class="py-3.5 px-5 text-blue-600 font-semibold">ORD-48289</td>
+                    <td class="py-3.5 px-5 text-slate-500">HP Enterprise</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">$234,100</td>
+                    <td class="py-3.5 px-5"><span class="bg-amber-50 text-amber-600 px-2 py-0.5 rounded text-[10px] font-bold">Processing</span></td>
+                    <td class="py-3.5 px-5 text-rose-600 font-semibold">High</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/50 transition">
+                    <td class="py-3.5 px-5 text-blue-600 font-semibold">ORD-48288</td>
+                    <td class="py-3.5 px-5 text-slate-500">Cisco Systems</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">$67,200</td>
+                    <td class="py-3.5 px-5"><span class="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded text-[10px] font-bold">Delivered</span></td>
+                    <td class="py-3.5 px-5 text-slate-400">Low</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/50 transition">
+                    <td class="py-3.5 px-5 text-blue-600 font-semibold">ORD-48287</td>
+                    <td class="py-3.5 px-5 text-slate-500">Dell Technologies</td>
+                    <td class="py-3.5 px-5 font-bold text-slate-900">$312,600</td>
+                    <td class="py-3.5 px-5"><span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-bold">In Transit</span></td>
+                    <td class="py-3.5 px-5 text-rose-600 font-semibold">High</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ================= AI QUICK INSIGHTS CONTAINER FEED ================= -->
+          <div class="bg-[#0B132B] text-white rounded-xl p-5 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+                <div class="flex items-center gap-2 font-bold text-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-blue-400"></i>
+                  <h4>AI Quick Insights</h4>
+                </div>
+                <span class="bg-blue-600 text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider animate-pulse">Live</span>
+              </div>
+              
+              <!-- Insight Row Elements Stream Stack List -->
+              <div class="space-y-2.5">
+                <div class="bg-slate-900/50 border border-slate-800/80 hover:border-slate-700/80 p-3 rounded-lg text-[11px] transition flex items-start gap-2.5 cursor-pointer">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                  <p class="text-slate-300 leading-normal">Demand for enterprise SSDs expected to rise <strong class="text-blue-400">23% in Q1 2025</strong> based on seasonal patterns.</p>
+                </div>
+                <div class="bg-rose-950/20 border border-rose-900/30 hover:border-rose-900/60 p-3 rounded-lg text-[11px] transition flex items-start gap-2.5 cursor-pointer">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+                  <p class="text-slate-300 leading-normal"><strong class="text-rose-400">Supply risk detected:</strong> 3 key semiconductor suppliers in Malaysia show potential delay signals.</p>
+                </div>
+                <div class="bg-slate-900/50 border border-slate-800/80 hover:border-slate-700/80 p-3 rounded-lg text-[11px] transition flex items-start gap-2.5 cursor-pointer">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                  <p class="text-slate-300 leading-normal">Warehouse B inventory rebalancing could reduce carrying costs by <strong class="text-emerald-400">$84,200/month</strong>.</p>
+                </div>
+                <div class="bg-slate-900/50 border border-slate-800/80 hover:border-slate-700/80 p-3 rounded-lg text-[11px] transition flex items-start gap-2.5 cursor-pointer">
+                  <i data-lucide="zap" class="w-4 h-4 text-purple-400 shrink-0 mt-0.5"></i>
+                  <p class="text-slate-300 leading-normal">On-time delivery rate improved <strong class="text-purple-400">6.2% YoY</strong> — top performer: Chennai distribution hub.</p>
+                </div>
+              </div>
+            </div>
+            
+            <button onclick="switchView('ai-intelligence')" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs py-2.5 rounded-lg transition flex items-center justify-center gap-1.5 shadow-md shadow-blue-900/30">
+              Open AI Intelligence Center <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+        </section>
+      </main>
+
+      <!-- ================= VIEW 2: AI INTELLIGENCE CENTER ================= -->
+      <div id="view-ai-intelligence" class="view-panel hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Sub-navigation Feature Row Layout -->
+        <div class="bg-white border-b border-slate-200 px-8 py-2 flex gap-2 shrink-0">
+          <button class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-600 border border-blue-100"><i data-lucide="bot" class="w-4 h-4"></i> LLM Assistant</button>
+          <button class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="trending-up" class="w-4 h-4"></i> Demand Forecast</button>
+          <button class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Risk Alerts</button>
+          <button class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50"><i data-lucide="file-text" class="w-4 h-4"></i> AI Reports</button>
+        </div>
+
+        <div class="flex-1 p-6 flex gap-6 overflow-hidden">
+          <!-- Central Chat Stream Box Panel -->
+          <section class="flex-1 flex flex-col bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <div class="bg-[#0B132B] text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2 rounded-lg"><i data-lucide="bot" class="w-5 h-5"></i></div>
+                <div>
+                  <h3 class="font-semibold text-sm">LLM Business Assistant</h3>
+                  <p class="text-xs text-slate-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> GPT-4o &bull; Enterprise Model &bull; Online</p>
+                </div>
+              </div>
+            </div>
+            <!-- Log history messages area -->
+            <div class="flex-1 p-6 overflow-y-auto space-y-4 bg-white">
+              <div class="flex items-start gap-3 max-w-3xl">
+                <div class="w-8 h-8 rounded-lg bg-[#0B132B] text-white flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-4 h-4"></i></div>
+                <div>
+                  <div class="bg-slate-50 border border-slate-100 rounded-2xl rounded-tl-none p-4 text-sm text-slate-700 shadow-sm leading-relaxed">
+                    Hello! I'm your SupplySync LLM Business Assistant. I can help you analyze supply chain performance, generate demand forecasts, identify inventory optimization opportunities, detect supply risks, and create natural language business reports. What would you like to explore today?
+                  </div>
+                  <span class="text-[10px] text-slate-400 mt-1 block ml-1">09:00 AM</span>
+                </div>
+              </div>
+            </div>
+            <!-- Chat form console inputs -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50/50 space-y-3 shrink-0">
+              <div class="flex flex-wrap gap-2">
+                <button class="bg-white border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-600 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shadow-sm"><i data-lucide="sparkles" class="w-3 h-3 text-blue-500"></i> Forecast demand for Q1 2025</button>
+                <button class="bg-white border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-600 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition shadow-sm"><i data-lucide="sparkles" class="w-3 h-3 text-blue-500"></i> Identify top 5 supply risks</button>
+              </div>
+              <form class="flex gap-2" onsubmit="event.preventDefault();">
+                <input type="text" placeholder="Ask about demand forecasts, risks, inventory optimization..." class="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-inner">
+                <button type="button" class="bg-blue-600 text-white p-3 rounded-xl hover:bg-blue-700 transition shadow-md"><i data-lucide="send" class="w-4 h-4"></i></button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Right Insights Sidebar Column -->
+          <aside class="w-80 flex flex-col gap-6 shrink-0 overflow-y-auto">
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+              <h4 class="font-bold text-sm text-slate-900 border-b border-slate-100 pb-3 mb-3">Model Status</h4>
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between items-center"><span class="text-slate-400 font-medium">Model</span><span class="font-semibold text-slate-800">GPT-4o Enterprise</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-400 font-medium">Context</span><span class="font-semibold text-slate-800">128K tokens</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-400 font-medium">Queries Today</span><span class="font-semibold text-slate-800">142</span></div>
+              </div>
+            </div>
+            <div class="bg-[#0B132B] text-white border border-slate-800 rounded-xl p-5 shadow-lg flex-1 flex flex-col">
+              <div class="flex items-center gap-2 font-bold text-sm border-b border-slate-800 pb-3 mb-4 shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4 text-blue-400"></i><h4>AI Recommendations</h4>
+              </div>
+              <div class="space-y-3 flex-1 overflow-y-auto pr-1">
+                <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-lg text-xs hover:border-slate-700 transition cursor-pointer">
+                  <p class="text-slate-300 leading-relaxed"><strong class="text-blue-400">Reorder SKU-10295 (Dell Server)</strong> — 0 units, lead time 14 days</p>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-lg text-xs hover:border-slate-700 transition cursor-pointer">
+                  <p class="text-slate-300 leading-relaxed"><strong class="text-blue-400">Review Seagate suspension</strong> — $2.1M in open orders at risk</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 3: WAREHOUSE AI ================= -->
+      <main id="view-warehouse-ai" class="view-panel hidden flex-1 p-6 space-y-6 overflow-y-auto">
+        <section class="bg-[#0B132B] text-white rounded-xl p-5 shadow-sm space-y-4">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-3">
+              <div class="bg-teal-600/20 text-teal-400 p-2 rounded-lg border border-teal-500/20"><i data-lucide="warehouse" class="w-5 h-5"></i></div>
+              <div>
+                <h3 class="font-semibold text-sm">Warehouse AI Assistant</h3>
+                <p class="text-xs text-slate-400">SLM-Powered &bull; Edge Optimized &bull; Fast Local Inference</p>
+              </div>
+            </div>
+            <span class="bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[11px] px-2.5 py-0.5 rounded-full font-semibold">SLM Active</span>
+          </div>
+          <form class="relative flex items-center" onsubmit="event.preventDefault();">
+            <i data-lucide="search" class="absolute left-4 w-5 h-5 text-slate-400"></i>
+            <input type="text" placeholder="Search SKU, shipment ID, warehouse name, or ask a question..." class="w-full bg-slate-900/50 border border-slate-800 text-slate-200 placeholder-slate-500 rounded-xl pl-12 pr-28 py-3.5 text-sm focus:outline-none">
+            <button type="button" class="absolute right-2 bg-blue-600 text-white px-5 py-2 rounded-lg text-xs font-semibold">Search</button>
+          </form>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button class="bg-slate-900/40 border border-slate-800 text-slate-400 px-3 py-1.5 rounded-full">Check SKU-10292</button>
+            <button class="bg-slate-900/40 border border-slate-800 text-slate-400 px-3 py-1.5 rounded-full">SHP-29104 status</button>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-4">
+            <div class="bg-blue-50 text-blue-600 p-3 rounded-xl"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+            <div><p class="text-2xl font-bold text-slate-900">4</p><p class="text-xs font-medium text-slate-400">Warehouse Locations</p></div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-4">
+            <div class="bg-cyan-50 text-cyan-600 p-3 rounded-xl"><i data-lucide="box" class="w-5 h-5"></i></div>
+            <div><p class="text-2xl font-bold text-slate-900">441</p><p class="text-xs font-medium text-slate-400">Total SKUs</p></div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-4">
+            <div class="bg-amber-50 text-amber-600 p-3 rounded-xl"><i data-lucide="truck" class="w-5 h-5"></i></div>
+            <div><p class="text-2xl font-bold text-slate-900">6</p><p class="text-xs font-medium text-slate-400">Pending Arrivals</p></div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-4">
+            <div class="bg-rose-50 text-rose-600 p-3 rounded-xl"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+            <div><p class="text-2xl font-bold text-slate-900">3</p><p class="text-xs font-medium text-slate-400">Low Stock Alerts</p></div>
+          </div>
+        </section>
+
+        <!-- Blank State Container Layout -->
+        <section class="py-12 flex flex-col items-center justify-center text-center max-w-xl mx-auto space-y-4">
+          <div class="bg-blue-50 text-blue-600 p-4 rounded-2xl border border-blue-100 shadow-inner"><i data-lucide="server" class="w-8 h-8"></i></div>
+          <div class="space-y-1">
+            <h4 class="text-base font-semibold text-slate-800">SLM Quick Search Ready</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Search any SKU code, shipment ID, or warehouse name for instant results.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 w-full pt-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-left hover:border-blue-400 transition cursor-pointer shadow-sm">
+              <p class="text-xs font-semibold text-slate-700">SKU lookup</p><p class="text-xs text-blue-600 font-medium mt-0.5">"SKU-10292"</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-left hover:border-blue-400 transition cursor-pointer shadow-sm">
+              <p class="text-xs font-semibold text-slate-700">Shipment status</p><p class="text-xs text-blue-600 font-medium mt-0.5">"SHP-29104"</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ================= RUNTIME ARCHITECTURE CONTROLLER SCRIPT ================= -->
+  <script>
+    // Initialize Lucide Vector Graphics engine
+    lucide.createIcons();
+
+    // Mapping metadata structures for workspace layout switches
+    const viewMetadata = {
+      'dashboard': { title: 'Supply Chain Dashboard', desc: 'Global operations overview - Real-time data' },
+      'ai-intelligence': { title: 'AI Intelligence Center', desc: 'LLM assistant, demand forecasting & risk detection' },
+      'warehouse-ai': { title: 'Warehouse Assistant', desc: 'SLM-powered quick search for warehouse staff' }
+    };
+
+    // 1. Toggle Login Tab Context Sub-State
+    function toggleAuthTab(role) {
+      const isEmployee = role === 'employee';
+      const empBtn = document.getElementById('tab-employee');
+      const adminBtn = document.getElementById('tab-admin');
+      const submitBtn = document.getElementById('submit-btn');
+      
+      if (isEmployee) {
+        empBtn.className = "flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition";
+        empBtn.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 text-blue-600"></i> Employee Login`;
+        adminBtn.className = "flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition";
+        adminBtn.innerHTML = `<i data-lucide="shield" class="w-3.5 h-3.5"></i> Admin Login`;
+        submitBtn.innerText = "Sign in as Employee";
+      } else {
+        adminBtn.className = "flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition";
+        adminBtn.innerHTML = `<i data-lucide="shield" class="w-3.5 h-3.5 text-blue-600"></i> Admin Login`;
+        empBtn.className = "flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition";
+        empBtn.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5"></i> Employee Login`;
+        submitBtn.innerText = "Sign in as Administrator";
+      }
+      lucide.createIcons();
+    }
+
+    // 2. Gateway Verification Simulation Routine
+    function handleAuthentication(event) {
+      event.preventDefault();
+      const loginPanel = document.getElementById('view-login');
+      const appContainer = document.getElementById('main-application');
+      
+      // Animate authorization unlock sequence layers
+      loginPanel.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+      appContainer.classList.remove('hidden');
+      
+      setTimeout(() => {
+        loginPanel.classList.add('hidden');
+        appContainer.classList.remove('opacity-0');
+        appContainer.classList.add('opacity-100');
+        switchView('dashboard');
+      }, 400);
+    }
+
+    // 3. Workspace Logging Disconnect Routine
+    function handleLogout() {
+      const loginPanel = document.getElementById('view-login');
+      const appContainer = document.getElementById('main-application');
+      
+      appContainer.classList.add('opacity-0');
+      
+      setTimeout(() => {
+        loginPanel.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'scale-95');
+        appContainer.classList.add('hidden');
+      }, 500);
+    }
+
+    // 4. Panel Workspace Component Swapping Flow Module
+    function switchView(viewId) {
+      document.querySelectorAll('.view-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`view-${viewId}`).classList.remove('hidden');
+      
+      document.getElementById('header-title').innerText = viewMetadata[viewId].title;
+      document.getElementById('header-desc').innerText = viewMetadata[viewId].desc;
+
+      const navContainer = document.getElementById('sidebar-nav');
+      navContainer.querySelectorAll('button').forEach(btn => {
+        btn.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800 hover:text-white transition text-left";
+      });
+
+      const aiIntelBtn = document.getElementById('nav-ai-intelligence');
+      aiIntelBtn.innerHTML = `<div class="flex items-center gap-3"><i data-lucide="bot" class="w-4 h-4"></i> AI Intelligence</div><span class="bg-slate-800 text-slate-400 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">AI</span>`;
+
+      const activeBtn = document.getElementById(`nav-${viewId}`);
+      if(viewId === 'ai-intelligence') {
+        activeBtn.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white shadow-md shadow-blue-900/20 text-left";
+        activeBtn.innerHTML = `<div class="flex items-center gap-3"><i data-lucide="bot" class="w-4 h-4"></i> AI Intelligence</div><span class="bg-blue-500 text-white text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">AI</span>`;
+      } else {
+        activeBtn.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white shadow-md shadow-blue-900/20 text-left";
+      }
+
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SupplySync - Logistics & Shipment Tracking</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Custom scrollbar styling for a cleaner look */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans flex h-screen overflow-hidden">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="w-64 bg-[#0f172a] text-slate-400 flex flex-col justify-between p-4 z-10 shrink-0">
+    <div>
+      <!-- Logo Header -->
+      <div class="flex items-center gap-3 px-2 py-3 mb-6">
+        <div class="bg-blue-600 text-white p-2 rounded-lg">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-white font-bold text-lg leading-tight">SupplySync</h1>
+          <span class="text-xs text-blue-500 font-semibold tracking-wider uppercase">AI Supply Chain</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="space-y-1">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <span class="text-sm font-medium">Suppliers</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="package" class="w-5 h-5"></i>
+          <span class="text-sm font-medium">Inventory</span>
+        </a>
+        <!-- Active Tab matching image_a3af78.jpg -->
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-blue-600 text-white transition font-medium relative">
+          <i data-lucide="truck" class="w-5 h-5"></i>
+          <span class="text-sm">Logistics</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          <span class="text-sm font-medium">Analytics</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition group">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+          <span class="text-sm font-medium flex-1">AI Intelligence</span>
+          <span class="bg-blue-500 text-white text-[10px] px-1.5 py-0.5 rounded uppercase font-bold tracking-wide scale-90">AI</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="warehouse" class="w-5 h-5"></i>
+          <span class="text-sm font-medium">Warehouse AI</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="border-t border-slate-800 pt-4 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-sm">
+        <i data-lucide="chevrons-left" class="w-4 h-4"></i>
+        <span>Collapse</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition text-sm">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span>Settings</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:text-red-400 text-sm transition">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <div class="flex-1 flex flex-col h-full overflow-hidden">
+    
+    <!-- Top Global Navbar -->
+    <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 shrink-0">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Logistics & Shipment Tracking</h2>
+        <p class="text-xs text-slate-500">Real-time shipment status & delivery analytics</p>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <!-- Global Search Bar -->
+        <div class="relative w-64">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" placeholder="Search..." class="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+        </div>
+        
+        <!-- Alerts Notification -->
+        <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full relative">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+
+        <!-- User Identity Module -->
+        <div class="flex items-center gap-3 border-l pl-4 border-slate-200">
+          <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-semibold">
+            AK
+          </div>
+          <div class="text-left hidden md:block">
+            <p class="text-sm font-semibold text-slate-800 leading-tight">Arun Kumar</p>
+            <p class="text-[11px] text-slate-500">Supply Chain Mgr</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Workspace -->
+    <main class="flex-1 flex overflow-hidden">
+      
+      <!-- ================= LEFT COLUMN: SHIPMENT LISTING ================= -->
+      <section class="w-96 border-r border-slate-200 bg-white flex flex-col h-full shrink-0">
+        <!-- Search Filter -->
+        <div class="p-4 border-b border-slate-100 shrink-0">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" placeholder="Search shipments..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- Status Filter Badge Metrics Grid -->
+        <div class="grid grid-cols-2 gap-2 p-4 border-b border-slate-100 bg-slate-50/50 shrink-0 text-xs font-semibold">
+          <div class="bg-blue-50 text-blue-700 border border-blue-100 rounded-lg p-2 flex items-center justify-between cursor-pointer">
+            <span><strong class="text-sm font-bold mr-1">3</strong> In Transit</span>
+          </div>
+          <div class="bg-red-50 text-red-700 border border-red-100 rounded-lg p-2 flex items-center justify-between cursor-pointer">
+            <span><strong class="text-sm font-bold mr-1">1</strong> Delayed</span>
+          </div>
+          <div class="bg-amber-50 text-amber-700 border border-amber-100 rounded-lg p-2 flex items-center justify-between cursor-pointer">
+            <span><strong class="text-sm font-bold mr-1">1</strong> Customs</span>
+          </div>
+          <div class="bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-lg p-2 flex items-center justify-between cursor-pointer">
+            <span><strong class="text-sm font-bold mr-1">1</strong> Delivered</span>
+          </div>
+        </div>
+
+        <!-- Scrollable Shipment Queue Cards -->
+        <div class="flex-1 overflow-y-auto divide-y divide-slate-100">
+          <!-- Active Selection (SHP-29104) -->
+          <div class="p-4 bg-blue-50/60 border-l-4 border-blue-600 relative cursor-pointer">
+            <div class="flex justify-between items-start mb-1">
+              <span class="font-bold text-sm text-blue-700">SHP-29104</span>
+              <span class="text-[10px] font-semibold text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded">In Transit</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <p class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-slate-400"></i> Seoul, South Korea &rarr; Chennai, India</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div class="bg-blue-600 h-full rounded-full" style="width: 65%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 pt-1">
+                <span>DHL Express</span>
+                <span>ETA: Jun 14, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHP-29103 -->
+          <div class="p-4 hover:bg-slate-50 transition cursor-pointer">
+            <div class="flex justify-between items-start mb-1">
+              <span class="font-bold text-sm text-slate-800">SHP-29103</span>
+              <span class="text-[10px] font-semibold text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded">Customs Hold</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <p class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-slate-400"></i> Austin, Texas, USA &rarr; Mumbai, India</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div class="bg-amber-500 h-full rounded-full" style="width: 40%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 pt-1">
+                <span>FedEx Priority</span>
+                <span>ETA: Jun 16, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHP-29102 -->
+          <div class="p-4 hover:bg-slate-50 transition cursor-pointer">
+            <div class="flex justify-between items-start mb-1">
+              <span class="font-bold text-sm text-slate-800">SHP-29102</span>
+              <span class="text-[10px] font-semibold text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded">In Transit</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <p class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-slate-400"></i> Round Rock, Texas, USA &rarr; Delhi, India</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div class="bg-blue-600 h-full rounded-full" style="width: 82%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 pt-1">
+                <span>UPS Worldwide</span>
+                <span>ETA: Jun 13, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHP-29101 -->
+          <div class="p-4 hover:bg-slate-50 transition cursor-pointer">
+            <div class="flex justify-between items-start mb-1">
+              <span class="font-bold text-sm text-slate-800">SHP-29101</span>
+              <span class="text-[10px] font-semibold text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Delivered</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <p class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-slate-400"></i> Santa Clara, CA, USA &rarr; Bangalore, India</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div class="bg-emerald-500 h-full rounded-full" style="width: 100%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 pt-1">
+                <span>Aramex Global</span>
+                <span>ETA: Jun 10, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHP-29100 -->
+          <div class="p-4 hover:bg-slate-50 transition cursor-pointer">
+            <div class="flex justify-between items-start mb-1">
+              <span class="font-bold text-sm text-slate-800">SHP-29100</span>
+              <span class="text-[10px] font-semibold text-red-600 bg-red-100 px-1.5 py-0.5 rounded">Delayed</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+              <p class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-slate-400"></i> Gyeonggi-do, South Korea &rarr; Chennai, India</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div class="bg-red-500 h-full rounded-full" style="width: 28%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 pt-1">
+                <span>Blue Dart</span>
+                <span>ETA: Jun 18, 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RIGHT COLUMN: INTERACTIVE DRILLDOWN & ANALYTICS ================= -->
+      <section class="flex-1 flex flex-col h-full overflow-y-auto p-6 space-y-6">
+        
+        <!-- Detailed Track Status Panel (Top block from image_a3af78.jpg) -->
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+          <!-- Shipment Routing Details Banner -->
+          <div class="flex flex-wrap justify-between items-start gap-4 border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">SHP-29104</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Order: ORD-48291 &middot; DHL Express</p>
+            </div>
+            <span class="bg-blue-50 text-blue-700 text-xs px-3 py-1 rounded-full font-semibold border border-blue-100">In Transit</span>
+          </div>
+
+          <!-- Shipment Meta KPIs -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="text-[11px] text-slate-400 block uppercase font-medium tracking-wide">Origin</span>
+              <span class="text-sm font-semibold text-slate-800">Seoul, South Korea</span>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="text-[11px] text-slate-400 block uppercase font-medium tracking-wide">Destination</span>
+              <span class="text-sm font-semibold text-slate-800">Chennai, India</span>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="text-[11px] text-slate-400 block uppercase font-medium tracking-wide">ETA</span>
+              <span class="text-sm font-semibold text-slate-800">Jun 14, 2026</span>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="text-[11px] text-slate-400 block uppercase font-medium tracking-wide">Cargo Value</span>
+              <span class="text-sm font-semibold text-slate-800">$142,800</span>
+            </div>
+          </div>
+
+          <!-- Vertical Timeline Milestones Step Tracer -->
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Status Timeline</span>
+              <span class="text-[11px] text-slate-400 font-normal normal-case">(Last update: Singapore Hub - 2h ago)</span>
+            </div>
+            
+            <div class="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200">
+              <!-- Step 1: Completed -->
+              <div class="relative">
+                <div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-blue-600 border-4 border-white ring-2 ring-blue-600"></div>
+                <div class="flex justify-between items-start text-xs">
+                  <div>
+                    <h4 class="font-bold text-slate-800">Order Confirmed</h4>
+                    <p class="text-slate-500">Origin Warehouse</p>
+                  </div>
+                  <span class="text-[11px] text-slate-400 font-medium">Jun 8, 09:14</span>
+                </div>
+              </div>
+
+              <!-- Step 2: Completed -->
+              <div class="relative">
+                <div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-blue-600 border-4 border-white ring-2 ring-blue-600"></div>
+                <div class="flex justify-between items-start text-xs">
+                  <div>
+                    <h4 class="font-bold text-slate-800">Picked Up</h4>
+                    <p class="text-slate-500">Origin City</p>
+                  </div>
+                  <span class="text-[11px] text-slate-400 font-medium">Jun 8, 14:22</span>
+                </div>
+              </div>
+
+              <!-- Step 3: Current State -->
+              <div class="relative">
+                <div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-blue-600 border-4 border-white ring-2 ring-blue-600"></div>
+                <div class="flex justify-between items-start text-xs">
+                  <div>
+                    <h4 class="font-bold text-blue-600">In Transit</h4>
+                    <p class="text-slate-500">Singapore Hub</p>
+                  </div>
+                  <span class="text-[11px] text-blue-600 font-semibold">Jun 10, 06:45</span>
+                </div>
+              </div>
+
+              <!-- Step 4: Pending future step -->
+              <div class="relative opacity-60">
+                <div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-slate-200 border-4 border-white"></div>
+                <div class="flex justify-between items-start text-xs">
+                  <div>
+                    <h4 class="font-medium text-slate-700">Customs Cleared</h4>
+                    <p class="text-slate-400">Destination Country</p>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Estimated Jun 12</span>
+                </div>
+              </div>
+
+              <!-- Step 5: Pending future step -->
+              <div class="relative opacity-60">
+                <div class="absolute -left-[21px] top-1 w-3 h-3 rounded-full bg-slate-200 border-4 border-white"></div>
+                <div class="flex justify-between items-start text-xs">
+                  <div>
+                    <h4 class="font-medium text-slate-700">Out for Delivery</h4>
+                    <p class="text-slate-400">Delivery Hub</p>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Estimated Jun 13</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= MACRO ANALYTICS CARDS (From image_a3af57.jpg) ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Weekly Shipments Performance Distribution Chart -->
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col">
+            <div class="mb-2">
+              <h4 class="font-bold text-slate-900 text-sm">Weekly Shipments</h4>
+              <p class="text-xs text-slate-400">On-time vs Delayed</p>
+            </div>
+            <div class="flex-1 min-h-[180px] relative">
+              <canvas id="weeklyShipmentsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Average Transit Duration Time Series Chart -->
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col">
+            <div class="mb-2">
+              <h4 class="font-bold text-slate-900 text-sm">Avg Transit Time</h4>
+              <p class="text-xs text-slate-400">Days in transit (June 2026)</p>
+            </div>
+            <div class="flex-1 min-h-[180px] relative">
+              <canvas id="avgTransitChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Javascript Logic Modules -->
+  <script>
+    // Initialize standard Lucide SVG graphics elements
+    lucide.createIcons();
+
+    // Data Engine setup for 'Weekly Shipments' Chart (Image_a3af57.jpg)
+    const ctxWeekly = document.getElementById('weeklyShipmentsChart').getContext('2d');
+    new Chart(ctxWeekly, {
+      type: 'bar',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          data: [48, 32, 51, 44, 52, 28, 16],
+          backgroundColor: '#f87171', // Soft Red matching layout highlights
+          borderRadius: 4,
+          barThickness: 14
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+          y: { min: 0, max: 60, ticks: { stepSize: 15, color: '#94a3b8', font: { size: 10 } }, grid: { color: '#f1f5f9' } }
+        }
+      }
+    });
+
+    // Data Engine setup for 'Avg Transit Time' Line Chart (Image_a3af57.jpg)
+    const ctxTransit = document.getElementById('avgTransitChart').getContext('2d');
+    new Chart(ctxTransit, {
+      type: 'line',
+      data: {
+        labels: ['Jun 1', 'Jun 2', 'Jun 3', 'Jun 4', 'Jun 5', 'Jun 6', 'Jun 7', 'Jun 8', 'Jun 10'],
+        datasets: [{
+          data: [5.2, 4.8, 5.8, 3.9, 4.5, 4.9, 4.1, 4.6, 4.3],
+          borderColor: '#0284c7', // Slate Blue stroke lines
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+          fill: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+          y: { min: 3, max: 7, ticks: { stepSize: 1, color: '#94a3b8', font: { size: 10 } }, grid: { color: '#f1f5f9' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

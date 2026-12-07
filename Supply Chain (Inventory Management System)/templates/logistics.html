@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Logistics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="/static/styles.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-50 p-6">
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-2xl font-bold mb-4">Logistics & Shipments</h1>
+      <div id="shipments">Loading shipments...</div>
+    </div>
+
+    <script>
+    async function load(){
+      const res=await fetch('/api/shipments');
+      const data=await res.json();
+      const el=document.getElementById('shipments');
+      el.innerHTML = data.map(s=>`<div class="bg-white p-3 rounded mb-2"><strong>${s.order_id}</strong> — ${s.carrier} — ${s.current_status} (${s.progress_percentage}%)</div>`).join('');
+    }
+    load();
+    </script>
+  </body>
+</html>

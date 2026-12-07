@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="/static/styles.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-50 p-6">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-2xl font-bold mb-4">Analytics</h1>
+      <div class="bg-white p-4 rounded shadow">
+        <canvas id="financialChart" height="120"></canvas>
+      </div>
+      <div class="grid grid-cols-2 gap-4 mt-4">
+        <div class="bg-white p-4 rounded shadow" id="categories-panel">
+          <h3 class="font-semibold">Category Revenue</h3>
+          <div id="categories-list">Loading...</div>
+        </div>
+        <div class="bg-white p-4 rounded shadow" id="regions-panel">
+          <h3 class="font-semibold">Regional Sales</h3>
+          <div id="regions-list">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    async function loadFinancials(){
+      const res=await fetch('/api/analytics/financials');
+      const data=await res.json();
+      const labels=data.map(r=>r.month);
+      const revenue=data.map(r=>r.revenue);
+      const cost=data.map(r=>r.cost);
+      const ctx=document.getElementById('financialChart').getContext('2d');
+      new Chart(ctx,{
+        type:'line',
+        data:{labels, datasets:[{label:'Revenue',data:revenue,borderColor:'#10B981',fill:false},{label:'Cost',data:cost,borderColor:'#EF4444',fill:false}]},
+        options:{responsive:true}
+      });
+    }
+
+    async function loadCategories(){
+      const res=await fetch('/api/analytics/categories');
+      const data=await res.json();
+      const el=document.getElementById('categories-list');
+      el.innerHTML = data.map(c=>`<div class="py-1">${c.category}: ${c.revenue_amount}</div>`).join('')
+    }
+
+    async function loadRegions(){
+      const res=await fetch('/api/analytics/regions');
+      const data=await res.json();
+      const el=document.getElementById('regions-list');
+      el.innerHTML = data.map(r=>`<div class="py-1">${r.region}: ${r.sales_amount} (${r.progress_percentage}%)</div>`).join('')
+    }
+
+    loadFinancials(); loadCategories(); loadRegions();
+    </script>
+  </body>
+</html>

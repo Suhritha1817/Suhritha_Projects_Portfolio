@@ -1,0 +1,35 @@
+/* Custom styling to complement Tailwind and improve visuals */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root{
+  --bg:#f8fafc;
+  --muted:#6b7280;
+  --accent:#0f62ff;
+}
+
+html,body{
+  height:100%;
+}
+body{
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: var(--bg);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.card{background:#fff;border-radius:10px;padding:1rem;box-shadow:0 8px 24px rgba(15,23,42,0.06);}
+.muted{color:var(--muted)}
+
+.nav-link{display:block;padding:0.5rem 0.5rem;border-radius:8px;color:inherit;text-decoration:none}
+.nav-link:hover{background:rgba(15,23,42,0.03);color:var(--accent)}
+
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+
+.btn{background:var(--accent);color:#fff;padding:0.5rem 0.75rem;border-radius:8px}
+.btn:hover{opacity:0.95}
+
+/* small responsive tweaks */
+@media (max-width:640px){
+  aside.w-64{width:56px}
+}

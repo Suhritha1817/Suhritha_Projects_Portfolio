@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide-static"></script>
+    <link href="/static/styles.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100 text-gray-900">
+    <div class="min-h-screen flex">
+      <aside class="w-64 bg-white p-4 border-r">
+        <h2 class="text-xl font-semibold mb-4">Workspace</h2>
+        <nav class="space-y-2">
+          <a href="/dashboard" class="block text-sm py-2">Dashboard</a>
+          <a href="/analytics" class="block text-sm py-2">Analytics</a>
+          <a href="/logistics" class="block text-sm py-2">Logistics</a>
+          <a href="/inventory" class="block text-sm py-2">Inventory</a>
+          <a href="/supplier" class="block text-sm py-2">Supplier</a>
+          <a href="/ai-intelligence" class="block text-sm py-2">AI Intelligence</a>
+          <a href="/warehouse-ai" class="block text-sm py-2">Warehouse AI</a>
+        </nav>
+      </aside>
+      <main class="flex-1 p-6">
+        <h1 class="text-2xl font-bold mb-4">Dashboard Overview</h1>
+        <section class="grid grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded shadow" id="shipments-panel">
+            <h3 class="font-semibold mb-2">Recent Shipments</h3>
+            <div id="shipments-list">Loading...</div>
+          </div>
+          <div class="bg-white p-4 rounded shadow" id="kpis-panel">
+            <h3 class="font-semibold mb-2">KPIs</h3>
+            <div id="kpis-list">Loading...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+    async function loadShipments(){
+      const res = await fetch('/api/shipments');
+      const data = await res.json();
+      const el = document.getElementById('shipments-list');
+      if(!data.length){ el.innerText='No shipments'; return }
+      el.innerHTML = '<ul class="space-y-2">' + data.slice(0,5).map(s=>
+        `<li class="p-2 border rounded"><strong>${s.order_id}</strong> — ${s.current_status} (${s.progress_percentage}%)</li>`
+      ).join('') + '</ul>'
+    }
+
+    async function loadKPIs(){
+      const res=await fetch('/api/analytics/kpis');
+      const data=await res.json();
+      const el=document.getElementById('kpis-list');
+      el.innerHTML = data.map(k=>`<div class="py-1"><strong>${k.name}</strong>: ${k.current_value} (target ${k.target_value})</div>`).join('')
+    }
+
+    loadShipments(); loadKPIs();
+    </script>
+  </body>
+</html>
